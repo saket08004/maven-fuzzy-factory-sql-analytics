@@ -8,6 +8,34 @@ a real-world e-commerce toy retailer dataset. This project demonstrates
 production-level SQL skills across database design, business-driven 
 analysis, automation, and performance optimization using PostgreSQL.
 
+## 📂 Data
+
+**Source:** [Maven Analytics – Toy Store E-Commerce Database](https://mavenanalytics.io/data-playground/toy-store-e-commerce-database) (Public Domain)
+
+| File | Location | Rows |
+|------|----------|------|
+| `products.csv` | `/data` | 4 |
+| `orders.csv` | `/data` | 32,313 |
+| `order_items.csv` | `/data` | 40,025 |
+| `order_item_refunds.csv` | `/data` | 1,731 |
+| `website_sessions.csv` | `/data/maven_missing_tables.zip` | 472,871 |
+| `website_pageviews.csv` | `/data/maven_missing_tables.zip` | 1,188,124 |
+
+The two largest tables exceed GitHub's web upload limit, so they are
+shipped together in a compressed archive. **Unzip it before loading:**
+
+```powershell
+Expand-Archive .\data\maven_missing_tables.zip -DestinationPath .\data
+```
+
+### Loading notes
+- Load order (respects foreign keys): `products` → `website_sessions` →
+  `website_pageviews` → `orders` → `order_items` → `order_item_refunds`.
+- `website_sessions.csv` stores missing values as the text `NULL`, so its
+  `COPY` command needs the `NULL 'NULL'` option (already set in the SQL script).
+- Verify after loading: `SELECT COUNT(*) FROM <table>;` should match the
+  row counts above (1,735,068 rows in total).
+
 ## 🗄️ Database
 PostgreSQL
 
